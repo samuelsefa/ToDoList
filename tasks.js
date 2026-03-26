@@ -1,4 +1,4 @@
-// Task management with localStorage and delete functionality
+// Task management with localStorage, delete, and sorting functionality
 
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskInput = document.getElementById("taskInput");
@@ -6,6 +6,7 @@ const priorityInput = document.getElementById("priorityInput");
 const dueDateInput = document.getElementById("dueDateInput");
 const taskList = document.getElementById("taskList");
 const signOutBtn = document.getElementById("signOutBtn");
+const sortTasksDropdown = document.getElementById("sortTasks");
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
@@ -28,7 +29,19 @@ addTaskBtn.addEventListener("click", () => {
 function renderTasks() {
     taskList.innerHTML = '';  // Clear existing tasks
 
-    tasks.forEach((task, index) => {
+    // Sort tasks based on the selected option
+    const sortBy = sortTasksDropdown.value;
+    let sortedTasks = [...tasks];
+
+    if (sortBy === "dueDate") {
+        sortedTasks.sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));  // Sort by due date
+    } else if (sortBy === "priority") {
+        const priorityOrder = { "High": 1, "Medium": 2, "Low": 3 };  // Define priority order
+        sortedTasks.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);  // Sort by priority
+    }
+
+    // Render sorted tasks
+    sortedTasks.forEach((task, index) => {
         const li = document.createElement("li");
         li.classList.toggle("completed", task.completed);
         li.dataset.index = index;
@@ -68,6 +81,9 @@ function clearFields() {
 signOutBtn.addEventListener("click", () => {
     window.location.href = "index.html"; // Go back to the sign-up/sign-in page
 });
+
+// Sort tasks when the dropdown value changes
+sortTasksDropdown.addEventListener("change", renderTasks);
 
 // Render tasks when page loads
 renderTasks();

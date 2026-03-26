@@ -132,3 +132,13 @@ li button:hover {
         font-size: 1.2rem;
     }
 }
+
+/* Sorting Dropdown */
+select {
+    padding: 10px;
+    margin: 10px 0;
+    width: 80%;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
