@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Tasks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Task Management</h1>
+
+        <!-- Add Task Form -->
+        <input type="text" id="taskInput" placeholder="Task Name" />
+        <input type="text" id="priorityInput" placeholder="Priority (Low/Medium/High)" />
+        <input type="date" id="dueDateInput" />
+        <button id="addTaskBtn">Add Task</button>
+
+        <h2>Your Tasks</h2>
+        <ul id="taskList"></ul>
+
+        <button id="signOutBtn">Sign Out</button>
+    </div>
+
+    <script src="tasks.js"></script>
+</body>
+</html>
